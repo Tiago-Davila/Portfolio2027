@@ -139,7 +139,7 @@ export default function App() {
     }
   }, [])
 
-  // Arrow keys step through sections while the menu is closed; Esc closes it.
+  // Arrow keys step through sections while the menu is closed; Esc toggles it.
   useEffect(() => {
     const onHash = () => goTo(posFromHash())
     const onKey = (e: KeyboardEvent) => {
@@ -151,7 +151,10 @@ export default function App() {
         return
       }
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
-      if (['ArrowDown', 'ArrowRight', 'PageDown'].includes(e.key)) step(1)
+      if (e.key === 'Escape') {
+        sfx.open()
+        setMenuOpen(true)
+      } else if (['ArrowDown', 'ArrowRight', 'PageDown'].includes(e.key)) step(1)
       else if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) step(-1)
     }
     window.addEventListener('hashchange', onHash)

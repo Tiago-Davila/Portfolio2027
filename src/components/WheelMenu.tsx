@@ -100,7 +100,6 @@ function WheelPanel({
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4, ease: EASE }}
       onClick={(e) => e.target === e.currentTarget && onClose()}
-      onKeyDown={(e) => e.key === 'Escape' && onClose()}
     >
       <motion.div
         className="relative h-[min(72vh,620px)] w-[min(92vw,520px)]"
